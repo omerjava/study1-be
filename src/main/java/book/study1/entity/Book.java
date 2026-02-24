@@ -21,4 +21,6 @@ public class Book {
     @Column(length = 1000)
     private String description;
 
+    private String photoUrl;
+
 }
