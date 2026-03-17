@@ -24,8 +24,6 @@ public class VideoService {
 
     public Video uploadVideo(MultipartFile file) throws Exception {
 
-        System.out.println("hello 2");
-
         String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
 
         Path uploadPath = Paths.get(uploadDir);
@@ -38,20 +36,13 @@ public class VideoService {
 
         Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
 
-
         String videoUrl = "http://localhost:8080/api/videos/stream/" + fileName;
-
-        System.out.println("hello 3 fileName "+ fileName+" filepath: "+ filePath+ "video url: "+ videoUrl);
-
 
         Video video = Video.builder()
                 .fileName(fileName)
                 .filePath(filePath.toString())
                 .videoUrl(videoUrl)
                 .build();
-
-        System.out.println("hello 4 video: "+ video);
-
 
         return videoRepository.save(video);
     }

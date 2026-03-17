@@ -25,15 +25,12 @@ public class VideoController {
 
     @PostMapping("/upload")
     public Video uploadVideo(@RequestParam("file") MultipartFile file) throws Exception {
-
-        System.out.println("hello 1");
-
-        return videoService.uploadVideo(file);
+        return this.videoService.uploadVideo(file);
     }
 
     @GetMapping
     public List<Video> getVideos() {
-        return videoService.getVideos();
+        return this.videoService.getVideos();
     }
 
     @GetMapping("/stream/{fileName}")
